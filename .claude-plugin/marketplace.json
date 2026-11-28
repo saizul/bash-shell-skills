@@ -1,0 +1,38 @@
+{
+  "name": "bash-shell-skills",
+  "description": "Agent Skills for writing safe, portable shell scripts and command-line automation.",
+  "owner": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "plugins": [
+    {
+      "name": "bash-shell-skills",
+      "source": "./",
+      "description": "Shell script safety lint, POSIX sh portability, script templates, cron-safe jobs, awk/sed/jq recipes, dotfiles review, Makefile/justfile review and dry-run-first file operations.",
+      "category": "development",
+      "tags": [
+        "bash",
+        "shell",
+        "posix",
+        "shell-script",
+        "cron",
+        "awk",
+        "sed",
+        "jq",
+        "makefile",
+        "dotfiles"
+      ],
+      "skills": [
+        "./skills/shell-script-lint",
+        "./skills/posix-sh-portability",
+        "./skills/bash-script-template",
+        "./skills/cron-safe-scripts",
+        "./skills/text-processing-recipes",
+        "./skills/dotfiles-review",
+        "./skills/task-runner-review",
+        "./skills/safe-file-operations"
+      ]
+    }
+  ]
+}

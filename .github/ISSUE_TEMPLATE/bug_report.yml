@@ -1,0 +1,46 @@
+name: Bug report
+description: A script crashed, reported a wrong finding, missed a real problem, or a skill gave wrong or unsafe advice
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste secrets, tokens, private keys or full dotfiles with real values.**
+        Reduce the script, crontab or Makefile to the few lines that reproduce the problem and replace values with fakes.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - shell-script-lint
+        - posix-sh-portability
+        - bash-script-template
+        - cron-safe-scripts
+        - text-processing-recipes
+        - dotfiles-review
+        - task-runner-review
+        - safe-file-operations
+        - validator / repository tooling
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran, its output, and a minimal input file (script, crontab, Makefile) that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Ubuntu 24.04 (dash, GNU coreutils) / macOS 15, Python 3.12, Claude Code / Codex CLI"
+    validations:
+      required: true

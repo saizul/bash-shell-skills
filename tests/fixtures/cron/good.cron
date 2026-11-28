@@ -1,0 +1,7 @@
+# good crontab (test fixture)
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=ops@example.com
+*/5 * * * * flock -n /tmp/poll.lock /home/app/bin/poll.sh >> /home/app/log/poll.log 2>&1
+0 3 * * * /home/app/bin/backup.sh 2>&1 | logger -t backup
+30 2 * * 1-5 /home/app/bin/cron-wrapper.sh -n report -- /home/app/bin/report.sh

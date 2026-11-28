@@ -1,0 +1,27 @@
+{
+  "name": "bash-shell-skills",
+  "displayName": "Bash and Shell Skills",
+  "version": "0.1.0",
+  "description": "Agent Skills for safe, portable shell scripting: safety lint (optionally with ShellCheck), POSIX sh and GNU/BSD portability, script skeletons with argument parsing and traps, cron-safe jobs, awk/sed/jq recipes, dotfiles review, Makefile/justfile review and dry-run-first file operations.",
+  "author": {
+    "name": "Saizul Amin",
+    "url": "https://github.com/saizul"
+  },
+  "homepage": "https://github.com/saizul/bash-shell-skills",
+  "repository": "https://github.com/saizul/bash-shell-skills",
+  "license": "MIT",
+  "keywords": [
+    "bash",
+    "shell",
+    "sh",
+    "posix",
+    "shellcheck",
+    "cron",
+    "awk",
+    "sed",
+    "jq",
+    "makefile",
+    "justfile",
+    "dotfiles"
+  ]
+}

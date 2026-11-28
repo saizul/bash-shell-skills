@@ -1,0 +1,20 @@
+# justfile with common mistakes (test fixture)
+set dotenv-load
+
+deploy target:
+    cd infra
+    terraform apply
+    rm -rf {{target}}/cache
+
+build:
+    #!/usr/bin/env bash
+    echo building
+    false
+    echo still running
+
+lint:
+    if [[ -f .golangci.yml ]]; then golangci-lint run; fi
+	echo mixed
+
+bootstrap:
+    curl -fsSL https://example.com/get.sh | bash

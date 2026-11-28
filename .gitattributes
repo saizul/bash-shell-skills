@@ -1,0 +1,4 @@
+# Keep fixture bytes exactly as written (CRLF, BOM-free, missing final newline).
+tests/fixtures/** -text
+*.sh text eol=lf
+Makefile text eol=lf

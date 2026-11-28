@@ -1,0 +1,29 @@
+# Starter justfile for project tasks (just 1.x). Replace the example commands.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+build_dir := "build"
+
+# list recipes
+default:
+    @just --list
+
+# build into the build folder
+build:
+    mkdir -p -- "{{build_dir}}"
+    @echo "building"
+
+# run the tests, extra arguments are passed through
+test *args:
+    @echo "run tests here {{args}}"
+
+# release a version (shebang recipe: runs as one script)
+release version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [[ "{{version}}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must look like v1.2.3" >&2; exit 2; }
+    echo "tagging {{version}}"
+
+# remove build output
+clean:
+    rm -rf -- "./{{build_dir}}"

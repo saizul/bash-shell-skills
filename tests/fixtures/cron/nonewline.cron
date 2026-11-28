@@ -1,0 +1,1 @@
+0 5 * * * /usr/bin/true >> /tmp/x.log 2>&1

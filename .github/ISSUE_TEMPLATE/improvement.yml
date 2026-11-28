@@ -1,0 +1,19 @@
+name: Improve a skill
+description: A new check, a better workflow step, a missed case, a false positive or clearer docs
+labels: ["enhancement"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: "shell-script-lint"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change and why?
+      description: For a new check, include a minimal snippet that should trigger it and one that should not.
+      render: shell
+    validations:
+      required: true

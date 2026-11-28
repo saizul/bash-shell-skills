@@ -1,0 +1,5 @@
+# /etc/cron.d style (test fixture)
+SHELL=/bin/bash
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+*/10 * * * * www-data flock -n /run/lock/sync.lock /usr/local/bin/sync.sh >> /var/log/sync.log 2>&1
+0 4 * * 0 root /usr/sbin/certbot renew -q >> /var/log/certbot-cron.log 2>&1

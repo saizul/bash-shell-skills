@@ -1,0 +1,18 @@
+# justfile (test fixture)
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+default:
+    @just --list
+
+# build the app
+build:
+    cd src && go build ./...
+
+release version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd dist
+    tar czf "app-{{version}}.tgz" app
+
+clean:
+    rm -rf ./build

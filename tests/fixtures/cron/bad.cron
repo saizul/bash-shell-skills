@@ -1,0 +1,14 @@
+# user crontab with common mistakes (test fixture)
+MAILTO=""
+PATH=$PATH:/usr/local/bin
+* * * * * /home/app/bin/poll.sh
+*/5 * * * * cd /srv/app; php artisan schedule:run >/dev/null 2>&1
+0 3 * * * /usr/bin/tar czf /backup/site-$(date +%F).tgz /var/www
+30 2 30 2 * /usr/local/bin/never.sh
+15 4 1 * 1 /usr/local/bin/report.sh >> /var/log/report.log 2>&1
+0 * * * * ./scripts/cleanup.sh
+0 1 * * * sudo /usr/sbin/logrotate /etc/logrotate.conf
+@reboot [[ -d /mnt/data ]] && /usr/local/bin/start.sh
+61 * * * * /bin/true
+0 0 * * mon-fri /usr/local/bin/weekday.sh >> /var/log/weekday.log 2>&1
+0 0 * * mon-fri /usr/local/bin/weekday.sh >> /var/log/weekday.log 2>&1
