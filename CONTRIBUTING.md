@@ -28,28 +28,26 @@ Each of these is self-contained and touches one script and its test file.
 
 1. **shell-script-lint: `SH018` unquoted `$(...)`.** Report `rm $(cat list)` and
    `cp $(find ...) dest` (word splitting of command output), but not assignments.
-2. **shell-script-lint: `SH019` `sudo echo x > /root/file`.** The redirect runs as the
-   normal user; suggest `echo x | sudo tee /root/file >/dev/null`.
-3. **shell-script-lint: `--baseline FILE`.** Accept a JSON file of accepted findings
+2. **shell-script-lint: `--baseline FILE`.** Accept a JSON file of accepted findings
    (file + id + line text) and report only new ones, for gradual adoption in CI.
-4. **posix-sh-portability: `test -a` / `-o`.** Flag `[ a -a b ]` and `[ a -o b ]`
+3. **posix-sh-portability: `test -a` / `-o`.** Flag `[ a -a b ]` and `[ a -o b ]`
    (obsolescent in POSIX) and suggest `[ a ] && [ b ]`.
-5. **posix-sh-portability: `echo` with backslashes.** Flag `echo "a\tb"` in sh scripts
+4. **posix-sh-portability: `echo` with backslashes.** Flag `echo "a\tb"` in sh scripts
    (dash interprets escapes, bash does not) and suggest `printf`.
-6. **cron-safe-scripts: `@reboot` on systems without it.** Add `--busybox` mode that also
+5. **cron-safe-scripts: `@reboot` on systems without it.** Add `--busybox` mode that also
    reports BusyBox crond limitations (no `@reboot`, no `CRON_TZ`).
-7. **cron-safe-scripts: same-minute pile-up.** Report when more than N jobs start at
+6. **cron-safe-scripts: same-minute pile-up.** Report when more than N jobs start at
    `0 * * * *` / `0 0 * * *` and suggest spreading them.
-8. **dotfiles-review: `HISTCONTROL`.** Report `info` when no `ignorespace`/`ignoreboth`
+7. **dotfiles-review: `HISTCONTROL`.** Report `info` when no `ignorespace`/`ignoreboth`
    is set, so commands typed with a leading space (containing secrets) stay out of history.
-9. **dotfiles-review: zsh `path` array duplicates.** Understand `path=(... $path)` and
+8. **dotfiles-review: zsh `path` array duplicates.** Understand `path=(... $path)` and
    `typeset -U path` when counting duplicate PATH entries.
-10. **task-runner-review: `MK016` missing `--` before variable paths.** `cp $(SRC) $(DEST)`
-    where a value starting with `-` becomes an option.
-11. **text-processing-recipes: fixed-width files.** Detect fixed-width columns (all lines
+9. **task-runner-review: `MK016` missing `--` before variable paths.** `cp $(SRC) $(DEST)`
+   where a value starting with `-` becomes an option.
+10. **text-processing-recipes: fixed-width files.** Detect fixed-width columns (all lines
     the same length, spaces aligned) and suggest `cut -c` ranges.
-12. **safe-file-operations: `--exclude` glob** for `rename` and `prune`.
-13. **New skill: `shell-testing-bats`** (see the roadmap in the README).
+11. **safe-file-operations: `--exclude` glob** for `rename` and `prune`.
+12. **New skill: `shell-testing-bats`** (see the roadmap in the README).
 
 ## Development setup
 

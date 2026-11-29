@@ -244,3 +244,52 @@ def test_real_shellcheck_agrees_on_good_fixture():
     r = run_script(SKILL, SCRIPT, str(SCRIPTS / "good_backup.sh"), "--shellcheck", "--json")
     data = json.loads(r.stdout)
     assert data["shellcheck"] == "used" and data["files"][0]["findings"] == []
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        'sudo echo "127.0.0.1 app.local" >> /etc/hosts',
+        "sudo echo 3 > /proc/sys/vm/drop_caches",
+        "ls && sudo printf '%s\\n' x >/etc/motd",
+        "sudo -u www-data php artisan list 2>/var/log/app/artisan.log",
+        'if sudo cat "$src" > "$dest"; then echo ok; fi',
+    ],
+)
+def test_sudo_redirect_reported(line):
+    found = [f for f in lint.lint_text(bash(line))["findings"] if f["id"] == "SH019"]
+    assert found and found[0]["severity"] == "medium", line
+    assert "tee" in found[0]["fix"]
+
+
+def test_sudo_redirect_append_suggests_tee_a():
+    found = [f for f in lint.lint_text(bash("sudo echo x >> /etc/fstab"))["findings"] if f["id"] == "SH019"]
+    assert "sudo tee -a /etc/fstab" in found[0]["fix"]
+
+
+def test_sudo_redirect_with_heredoc():
+    text = bash("sudo cat > /etc/nginx/conf.d/app.conf <<'EOF'\nserver { listen 80; }\nEOF")
+    assert "SH019" in ids(text)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "echo x | sudo tee /etc/hosts >/dev/null",
+        "echo x | sudo tee -a /etc/hosts > /dev/null",
+        "sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'",
+        "sudo apt-get update >/dev/null 2>&1",
+        "sudo systemctl restart nginx 2>&1",
+        "sudo journalctl -u app >&2",
+        "echo done > /tmp/x.$$  # shell-lint: disable=SH012",
+        'echo "sudo rm x > y"',
+        "sudo ls /root; echo listed > out.txt",
+    ],
+)
+def test_sudo_redirect_not_reported(line):
+    assert "SH019" not in ids(bash(line)), line
+
+
+def test_sudo_redirect_suppression():
+    text = bash("sudo echo x > /etc/x  # shell-lint: disable=SH019")
+    assert "SH019" not in ids(text)
