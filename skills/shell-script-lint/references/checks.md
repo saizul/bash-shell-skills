@@ -22,6 +22,7 @@ a production deploy script). ShellCheck codes in brackets are the closest equiva
 | SH015 | low | `local x=$(cmd)` / `export x=$(cmd)` hides cmd's exit status [SC2155] |
 | SH016 | low | `find ... \| xargs` without `-print0` / `-0` |
 | SH017 | low | bash with `set -e`, pipes, but no `pipefail` |
+| SH019 | medium | `sudo cmd > file`: the redirect runs as you, not as root |
 
 ## Fixes and notes
 
@@ -74,6 +75,13 @@ own. Use `tmp=$(mktemp)` / `tmpdir=$(mktemp -d)` and `trap 'rm -rf -- "$tmpdir"'
 
 **SH016 xargs.** `find . -name '*.bak' -print0 | xargs -0 rm --`, or simply
 `find . -name '*.bak' -exec rm -- {} +`.
+
+**SH019 sudo redirect.** In `sudo echo x > /etc/hosts` your shell opens `/etc/hosts`
+before `sudo` starts, so the write runs as you: `Permission denied` on root-owned files, or
+a file owned by the wrong user when the directory is writable. Use
+`echo x | sudo tee /etc/hosts >/dev/null` (`tee -a` for `>>`), or quote the whole command
+for a root shell: `sudo sh -c 'echo x > /etc/hosts'`. Redirects to `/dev/null`, `/dev/std*`,
+`/dev/tty` and `>&2` are not reported.
 
 ## Known false positives
 

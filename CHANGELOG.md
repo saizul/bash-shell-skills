@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `shell-script-lint`: `SH019` reports `sudo cmd > file` / `>> file` / `2> file`, where the
+  shell opens the file as the current user before sudo runs, and suggests `sudo tee` or
+  `sudo sh -c`. Redirects to `/dev/null`, `/dev/std*`, `/dev/tty` and `>&N` are ignored.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

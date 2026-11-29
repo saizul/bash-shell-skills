@@ -54,6 +54,7 @@ Paths below are relative to this skill's folder (in Claude Code: `${CLAUDE_SKILL
    3. `SH003` unquoted expansions, `SH010` parsing ls, `SH016` find | xargs: break on spaces,
       globs and newlines in names.
    4. `SH008` eval, `SH012` fixed /tmp names, `SH013` chmod 777: injection and local attacks.
+      `SH019` `sudo cmd > /etc/file`: the redirect is opened without root; use `sudo tee`.
    5. Style and robustness: backticks, read -r, useless cat, mktemp without trap.
 4. **Read the script yourself** for what a linter cannot see: destructive commands without
    a dry-run or confirmation, missing argument validation, secrets in arguments (visible in

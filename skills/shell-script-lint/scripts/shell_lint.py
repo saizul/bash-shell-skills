@@ -45,6 +45,7 @@ CHECKS = {
     "SH015": "declaration masks command exit status",
     "SH016": "find | xargs without -print0 / -0",
     "SH017": "pipes without pipefail",
+    "SH019": "sudo with a shell redirect",
 }
 
 
@@ -261,6 +262,8 @@ RISKY_CMD_RE = re.compile(r"(?:^|[\s;&|(])(rm|mv|cp|cd|chmod|chown|ln|mkdir|touc
 ERREXIT_RE = re.compile(r"(?:^|[\s;&])set\s+(?:-[A-Za-z]*e[A-Za-z]*\b|-o\s+errexit\b|.*\s-[A-Za-z]*e)")
 PIPEFAIL_RE = re.compile(r"(?:^|[\s;&])set\s+.*(-o\s+pipefail|-[A-Za-z]*o\s+pipefail)")
 CMD_POS = r"(?:^|[;&|(!{]|\bthen|\bdo|\belse|\bif|\bwhile|\buntil|&&|\|\|)\s*"
+SUDO_REDIRECT_RE = re.compile(r"(?<![<>&\d])(\d?)(>>|>\||>)\s*(?![&\s])(\S+)")
+UNPRIVILEGED_TARGETS = ("/dev/null", "/dev/stdout", "/dev/stderr", "/dev/tty", "/dev/fd/")
 
 
 def finding(cid: str, severity: str, line: int, message: str, fix: str, snippet: str = "") -> dict:
@@ -574,6 +577,31 @@ def lint_text(text: str, path: str = "<stdin>", shell: str | None = None) -> dic
                     raw,
                 )
             )
+
+        # SH019 sudo cmd > file: the shell opens the file before sudo runs
+        for m in re.finditer(CMD_POS + r"sudo\s", code):
+            end = command_end(raw, ctx, m.end())
+            rm_ = SUDO_REDIRECT_RE.search(code, m.end(), end)
+            if not rm_:
+                continue
+            target = raw[rm_.start(3) :].split()[0] if raw[rm_.start(3) :].split() else rm_.group(3)
+            if target.startswith(UNPRIVILEGED_TARGETS):
+                continue
+            op = rm_.group(1) + rm_.group(2)
+            tee = "sudo tee -a" if rm_.group(2) == ">>" else "sudo tee"
+            findings.append(
+                finding(
+                    "SH019",
+                    "medium",
+                    lineno,
+                    f"'{op} {target}' is opened by your shell as the current user, not by sudo: it fails with "
+                    "'Permission denied' on root-owned files (or creates the file as the wrong user)",
+                    f"pipe into {tee} instead, e.g. cmd | {tee} {target} >/dev/null, or run the whole "
+                    f"command in a root shell: sudo sh -c 'cmd {op} {target}'",
+                    raw,
+                )
+            )
+            break
 
     if uses_mktemp and not has_trap:
         line_no = next((i + 1 for i, c in enumerate(codes) if "mktemp" in c), 1)
